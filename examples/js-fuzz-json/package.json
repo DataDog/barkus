@@ -1,0 +1,13 @@
+{
+  "name": "barkus-example-js-fuzz-json",
+  "private": true,
+  "description": "Tape-based fuzzing of JSON.parse with barkus and jazzer.js",
+  "scripts": {
+    "seed": "node seed-corpus.js",
+    "fuzz": "jazzer fuzz.js corpus --sync -- -max_total_time=10"
+  },
+  "dependencies": {
+    "@datadog/barkus": "file:../../js",
+    "@jazzer.js/core": "4.0.0"
+  }
+}

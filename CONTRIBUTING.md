@@ -27,10 +27,11 @@ Once you have some code ready, open a PR, [linking it to the issue](https://docs
 
 ### Setting up your development environment
 
-Barkus is a Rust workspace with Go (CGo) bindings. You will need:
+Barkus is a Rust workspace with Go (CGo) and JavaScript (WebAssembly) bindings. You will need:
 
 - **Rust** — stable toolchain (edition 2021). Install via [rustup](https://rustup.rs/).
 - **Go 1.21+** — required for the Go bindings and Go CLI. Install from [go.dev](https://go.dev/dl/).
+- **Node.js 18+** — required for the JavaScript bindings (`js/`), plus the wasm target: `rustup target add wasm32-unknown-unknown`.
 - **Make** — used to orchestrate cross-language builds.
 - **A C linker** — required by CGo. On macOS this is provided by Xcode Command Line Tools (`xcode-select --install`); on Linux, `gcc` or `clang`.
 
@@ -60,6 +61,9 @@ cargo test --workspace
 
 # Go tests only (builds FFI automatically)
 make test-go
+
+# JavaScript tests only (builds the wasm module automatically)
+make test-js
 ```
 
 ### Linting your changes

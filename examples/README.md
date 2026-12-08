@@ -64,6 +64,19 @@ for f in examples/rust-fuzz-json/corpus/fuzz_json/seed-*.hex; do
 done
 ```
 
+### JavaScript: jazzer.js
+
+Same pattern with [jazzer.js](https://github.com/CodeIntelligenceTesting/jazzer.js/) (libFuzzer for
+Node.js) and the WebAssembly bindings in `js/`.
+
+- **[js-fuzz-json/](js-fuzz-json/)** — Decodes mutated tapes with `Grammar.tryDecode()` and feeds
+  the output to `JSON.parse`.
+
+```bash
+make wasm
+cd examples/js-fuzz-json && npm install && npm run seed && npm run fuzz
+```
+
 ### CLI: quick tape round-trip
 
 Generate a tape, hex-edit a byte, decode:

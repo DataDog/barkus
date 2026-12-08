@@ -24,6 +24,7 @@ The intended workflow: **your fuzzer mutates the tape, and Barkus decodes it int
 
 - **Rust library** (`barkus-core`) — embed generation, decoding, and mutation in your own tooling. Sans I/O: no file access, no global state, caller provides the RNG.
 - **Go library** (`go/pkg/barkus`) — CGo bindings for `go test -fuzz` integration. Feed the fuzzer's `[]byte` corpus entries as decision tapes and decode them into structured grammar outputs.
+- **JavaScript library** (`js/`) — WebAssembly build for Node.js fuzzers such as [jazzer.js](https://github.com/CodeIntelligenceTesting/jazzer.js/). Same output as the other bindings for the same seed or tape.
 - **CLI** (`barkus-cli` / `barkus-gen`) — generate samples from the command line for quick prototyping, corpus seeding, or scripted pipelines.
 
 ## Quick start
@@ -146,6 +147,39 @@ if err != nil {
 }
 fmt.Println(string(out))
 ```
+
+## Using the JavaScript library
+
+The `js/` package wraps a WebAssembly build of barkus (`crates/barkus-wasm`, see
+[ADR-0013](docs/adr/0013-javascript-bindings-via-webassembly.md)). It has no native code
+and no dependencies, and produces the same samples and tapes as the CLI for the same seed.
+
+```bash
+rustup target add wasm32-unknown-unknown
+make wasm        # builds js/barkus.wasm
+make test-js     # Node.js tests, including byte-for-byte parity with barkus-cli
+```
+
+```js
+const fs = require('node:fs');
+const { Grammar } = require('@datadog/barkus'); // or require('./js')
+
+const grammar = Grammar.compile(fs.readFileSync('fixtures/grammars/json.ebnf', 'utf8'), {
+  format: 'ebnf', // 'ebnf' | 'antlr' | 'peg'
+  seed: 42,
+});
+
+const { text, tape } = grammar.generate(); // random sample + its decision tape
+grammar.decode(tape).text === text;        // true
+
+// In a fuzz target: decode the fuzzer's bytes as a tape.
+module.exports.fuzz = (data) => {
+  const sample = grammar.tryDecode(data); // undefined when the tape is not decodable
+  if (sample) myParser(sample.text);
+};
+```
+
+See [examples/js-fuzz-json/](examples/js-fuzz-json/) for a complete jazzer.js fuzz target.
 
 ## SQL generation
 
@@ -311,8 +345,9 @@ See [`crates/barkus-viz/README.md`](crates/barkus-viz/README.md) for all options
 ## Development
 
 ```bash
-make test        # Rust + Go tests
+make test        # Rust + Go + JavaScript tests
 make test-go     # Go tests only
+make test-js     # JavaScript tests only (builds the wasm module)
 make ffi         # Build FFI library
 make go-example  # Build Go CLI
 make clean       # Clean all build artifacts
