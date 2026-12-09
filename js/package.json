@@ -1,0 +1,39 @@
+{
+  "name": "@datadog/barkus",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Structure-aware fuzzing inputs from EBNF, ANTLR v4 and PEG grammars (WebAssembly build of barkus)",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DataDog/barkus.git",
+    "directory": "js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "barkus.wasm"
+  ],
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./barkus.wasm": "./barkus.wasm"
+  },
+  "scripts": {
+    "test": "node --test test/barkus.test.js",
+    "lint": "cd .. && oxlint --deny-warnings js examples/js-fuzz-json",
+    "format": "cd .. && oxfmt --config js/.oxfmtrc.json js examples/js-fuzz-json",
+    "format:check": "cd .. && oxfmt --check --config js/.oxfmtrc.json js examples/js-fuzz-json"
+  },
+  "devDependencies": {
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

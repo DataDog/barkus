@@ -1,0 +1,9 @@
+node_modules/
+corpus/
+package-lock.json
+yarn.lock
+# libFuzzer artifacts
+crash-*
+timeout-*
+oom-*
+leak-*

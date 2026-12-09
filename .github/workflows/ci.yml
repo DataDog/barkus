@@ -152,6 +152,37 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  js-test:
+    name: JavaScript / test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@3c5f7ea28cd621ae0bf5283f0e981fb97b8a7af9 # master @ 2026-05-06
+        with:
+          toolchain: stable
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@c19371144df3bb44fab255c43d04cbc2ab54d1c4 # v2.9.1
+        with:
+          shared-key: rust-wasm-release
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Install oxlint and oxfmt
+        working-directory: js
+        run: npm install --no-audit --no-fund --ignore-scripts
+      - name: Lint (oxlint)
+        working-directory: js
+        run: npm run lint
+      - name: Check formatting (oxfmt)
+        working-directory: js
+        run: npm run format:check
+      # Builds js/barkus.wasm and barkus-cli, then runs the Node.js tests,
+      # including byte-for-byte tape parity with barkus-cli.
+      - name: Run tests
+        run: make test-js
+
   coverage-upload:
     name: Coverage / Datadog upload
     needs: [rust-test, go-test]

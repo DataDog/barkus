@@ -1,0 +1,6 @@
+# barkus-core depends on `rand`, whose OS entropy backend does not exist on
+# wasm32-unknown-unknown. barkus-wasm never asks the OS for randomness (the
+# JavaScript caller always provides the seed), so the "unsupported" getrandom
+# backend is enough. This only affects wasm32-unknown-unknown builds.
+[target.wasm32-unknown-unknown]
+rustflags = ["--cfg", "getrandom_backend=\"unsupported\""]
