@@ -103,7 +103,7 @@
 "github.com/adalogics/go-fuzz-headers","https://github.com/AdaLogics/go-fuzz-headers","['Apache-2.0']","['The go-fuzz-headers']"
 "github.com/golang/glog","https://github.com/golang/glog","['Apache-2.0']","['Google Inc.']"
 "github.com/klauspost/compress","https://github.com/klauspost/compress","['BSD-3-Clause AND Apache-2.0 AND MIT']","['Caleb Spare', 'Evan Huus', 'Klaus Post', 'Pierre Curto', 'The Go Authors', 'The New York Times Company', 'The Snappy-Go Authors', 'The filepathx Authors']"
-"github.com/klauspost/cpuid/v2","https://github.com/klauspost/cpuid/v2","['MIT']","['- Klaus Post & Contributors', 'Klaus Post', 'The Go Authors']"
+"github.com/klauspost/cpuid/v2","https://github.com/klauspost/cpuid","['MIT']","['- Klaus Post & Contributors', 'Klaus Post', 'The Go Authors']"
 "github.com/lmittmann/tint","https://github.com/lmittmann/tint","['MIT']","['lmittmann']"
 "github.com/mattn/go-isatty","https://github.com/mattn/go-isatty","['MIT']","['Yasuhiro MATSUMOTO']"
 "github.com/minio/simdjson-go","https://github.com/minio/simdjson-go","['Apache-2.0']","['MinIO, Inc.', 'The Go Authors']"
