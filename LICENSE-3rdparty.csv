@@ -112,7 +112,7 @@
 "github.com/spf13/pflag","https://github.com/spf13/pflag","['BSD-3-Clause']","['Alex Ogier', 'The Go Authors']"
 "golang.org/x/sys","https://golang.org/x/sys","['BSD-3-Clause AND LicenseRef-scancode-google-patent-license-golang']","['The Go Authors']"
 "google.golang.org/genproto/googleapis/rpc","https://google.golang.org/genproto/googleapis/rpc","['Apache-2.0']","[]"
-"google.golang.org/grpc","https://google.golang.org/grpc","['Apache-2.0']","['gRPC']"
+"google.golang.org/grpc","https://google.golang.org/grpc","['Apache-2.0']","['gRPC authors']"
 "google.golang.org/protobuf","https://google.golang.org/protobuf","['BSD-3-Clause']","['Google Inc.', 'Google LLC.', 'The Go Authors', 'd d d d Google (Inc LLC)', 'd d d d The Go Authors']"
 "gopkg.in/yaml.v3","https://gopkg.in/yaml.v3","['Apache-2.0']","['Canonical Ltd', 'Canonical Ltd.', 'Kirill Simonov']"
 "half","half","['MIT OR Apache-2.0']","['Kathryn Long', 'Kathryn Long <squeeself@gmail.com>']"
