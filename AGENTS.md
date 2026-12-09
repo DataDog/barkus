@@ -28,7 +28,7 @@ Read these before making non-trivial changes. Each ADR explains a core design ch
 - **Preserve performance-sensitive code**: pre-allocations, `Vec::with_capacity`, buffer sizes, and capacity hints must survive refactors. Do not silently remove them.
 - **Fixed-width decision tape** (ADR-0002): one byte = one decision. Never introduce variable-width encoding in the tape.
 - **Run tests before submitting**: `cargo test --workspace`, `make test-go` and `make test-js`.
-- **Run linters**: `cargo fmt --all --check` and `cargo clippy --workspace`.
+- **Run linters**: `cargo fmt --all --check`, `cargo clippy --workspace`, and for JavaScript `npm run lint` / `npm run format:check` in `js/`.
 - **RFC process**: new features require an ADR. See [CONTRIBUTING.md](CONTRIBUTING.md) for the process.
 
 ## Build Commands

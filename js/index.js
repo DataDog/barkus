@@ -13,6 +13,13 @@ const path = require('node:path');
 
 const FORMATS = new Set(['ebnf', 'antlr', 'peg']);
 const VALIDITY_MODES = new Set(['Strict', 'NearValid', 'Havoc']);
+const REQUIRED_EXPORTS = [
+  'memory',
+  'barkus_alloc',
+  'barkus_compile',
+  'barkus_decode',
+  'barkus_generate',
+];
 
 const textEncoder = new TextEncoder();
 const textDecoder = new TextDecoder('utf-8');
@@ -27,6 +34,14 @@ class BarkusError extends Error {
 
 let wasmExports;
 
+function toWasmModule(source) {
+  if (source instanceof WebAssembly.Module) {
+    return source;
+  }
+  const bytes = typeof source === 'string' ? fs.readFileSync(source) : source;
+  return new WebAssembly.Module(bytes);
+}
+
 /**
  * Loads the barkus WebAssembly module.
  *
@@ -37,12 +52,8 @@ let wasmExports;
  * @param {BufferSource | WebAssembly.Module | string} [source] module bytes, compiled module or file path
  */
 function init(source = path.join(__dirname, 'barkus.wasm')) {
-  const module =
-    source instanceof WebAssembly.Module
-      ? source
-      : new WebAssembly.Module(typeof source === 'string' ? fs.readFileSync(source) : source);
-  const instance = new WebAssembly.Instance(module, {});
-  for (const name of ['memory', 'barkus_alloc', 'barkus_compile', 'barkus_decode', 'barkus_generate']) {
+  const instance = new WebAssembly.Instance(toWasmModule(source), {});
+  for (const name of REQUIRED_EXPORTS) {
     if (!(name in instance.exports)) {
       throw new Error(`Not a barkus-wasm module: missing export ${name}`);
     }

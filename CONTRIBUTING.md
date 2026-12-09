@@ -81,7 +81,15 @@ cargo clippy --workspace     # lints
 go vet ./...
 ```
 
-Please make sure both `cargo clippy` and `go vet` pass with no warnings before opening a PR.
+**JavaScript** (`js/` and `examples/js-fuzz-json/`, with [oxlint](https://oxc.rs/docs/guide/usage/linter) and [oxfmt](https://oxc.rs/docs/guide/usage/formatter)):
+
+```bash
+cd js && npm install
+npm run lint           # oxlint
+npm run format:check   # oxfmt (npm run format to fix)
+```
+
+Please make sure `cargo clippy`, `go vet` and `npm run lint` pass with no warnings before opening a PR.
 
 ### AI code assistants
 

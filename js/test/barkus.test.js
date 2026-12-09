@@ -87,24 +87,28 @@ describe('Grammar', () => {
 
 // Parity with the CLI: same grammar + seed => same decision tapes, byte for byte.
 // Run by `make test-js`, which builds barkus-cli and sets BARKUS_CLI.
-describe('parity with barkus-cli', { skip: !process.env.BARKUS_CLI && 'BARKUS_CLI not set' }, () => {
-  for (const { name, options } of GRAMMARS) {
-    it(`emits the same tapes as \`barkus-cli generate --seed 42\` for ${name}`, () => {
-      const cli = spawnSync(
-        process.env.BARKUS_CLI,
-        ['generate', path.join(FIXTURES, name), '--count', '100', '--seed', '42', '--emit-tape'],
-        { encoding: 'utf8' },
-      );
-      // --emit-tape writes one hex tape per generated sample to stderr; failures are
-      // reported on the same stream as `generate error: ...` lines.
-      const cliTapes = cli.stderr.split('\n').filter((line) => /^[0-9a-f]+$/.test(line));
-      assert.ok(cliTapes.length > 0, cli.stderr);
+describe(
+  'parity with barkus-cli',
+  { skip: !process.env.BARKUS_CLI && 'BARKUS_CLI not set' },
+  () => {
+    for (const { name, options } of GRAMMARS) {
+      it(`emits the same tapes as \`barkus-cli generate --seed 42\` for ${name}`, () => {
+        const cli = spawnSync(
+          process.env.BARKUS_CLI,
+          ['generate', path.join(FIXTURES, name), '--count', '100', '--seed', '42', '--emit-tape'],
+          { encoding: 'utf8' },
+        );
+        // --emit-tape writes one hex tape per generated sample to stderr; failures are
+        // reported on the same stream as `generate error: ...` lines.
+        const cliTapes = cli.stderr.split('\n').filter((line) => /^[0-9a-f]+$/.test(line));
+        assert.ok(cliTapes.length > 0, cli.stderr);
 
-      const grammar = Grammar.compile(fixture(name), { ...options, seed: 42 });
-      const jsTapes = generateMany(grammar, 100).map(({ tape }) =>
-        Buffer.from(tape).toString('hex'),
-      );
-      assert.deepEqual(jsTapes, cliTapes);
-    });
-  }
-});
+        const grammar = Grammar.compile(fixture(name), { ...options, seed: 42 });
+        const jsTapes = generateMany(grammar, 100).map(({ tape }) =>
+          Buffer.from(tape).toString('hex'),
+        );
+        assert.deepEqual(jsTapes, cliTapes);
+      });
+    }
+  },
+);
