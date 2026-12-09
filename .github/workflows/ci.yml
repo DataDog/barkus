@@ -155,7 +155,7 @@ jobs:
   coverage-upload:
     name: Coverage / Datadog upload
     needs: [rust-test, go-test]
-    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+    if: (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -211,12 +211,17 @@ jobs:
       - name: Install dd-rust-license-tool
         run: cargo install dd-rust-license-tool --version 1.0.7 --locked
       - name: Install dd-license-attribution
-        run: pip install git+https://github.com/DataDog/dd-license-attribution.git@v0.9.0
+        run: |
+          pip install \
+            datadog-license-attribution==0.11.0 \
+            scancode-toolkit==33.0.0 \
+            licensedcode-index==33.0.0 \
+            commoncode==33.0.1
       - name: Generate LICENSE-3rdparty.csv
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          dd-license-attribution generate-sbom-csv \
+          dd-license-attribution generate-sbom --format csv \
             --only-transitive-dependencies \
             --override-spec .ddla-overrides \
             https://github.com/${{ github.repository }} > LICENSE-3rdparty.csv.tmp

@@ -13,7 +13,7 @@ test: test-go
 	cargo test --workspace
 
 license-3rdparty:
-	dd-license-attribution generate-sbom-csv \
+	dd-license-attribution generate-sbom --format csv \
 		--only-transitive-dependencies \
 		--override-spec .ddla-overrides \
 		https://github.com/DataDog/barkus > LICENSE-3rdparty.csv
