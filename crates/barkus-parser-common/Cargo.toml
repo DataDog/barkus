@@ -1,9 +1,15 @@
 [package]
 name = "barkus-parser-common"
-version = "0.1.0"
-edition = "2021"
-license = "Apache-2.0"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Shared tokenization and IR-building utilities for Barkus grammar frontends"
 
 [dependencies]
-barkus-core = { path = "../barkus-core" }
+barkus-core = { version = "0.1.0", path = "../barkus-core" }
 rand = "0.10"
