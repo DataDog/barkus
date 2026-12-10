@@ -1,8 +1,14 @@
 [package]
 name = "barkus-core"
-version = "0.1.0"
-edition = "2021"
-license = "Apache-2.0"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Core grammar IR, fixed-width decision tape codec, and structure-aware mutation engine for Barkus"
 
 [dependencies]
 rand = "0.10"

@@ -1,9 +1,15 @@
 [package]
 name = "barkus-ebnf"
-version = "0.1.0"
-edition = "2021"
-license = "Apache-2.0"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "EBNF grammar frontend for Barkus"
 
 [dependencies]
-barkus-core = { path = "../barkus-core" }
-barkus-parser-common = { path = "../barkus-parser-common" }
+barkus-core = { version = "0.1.0", path = "../barkus-core" }
+barkus-parser-common = { version = "0.1.0", path = "../barkus-parser-common" }
